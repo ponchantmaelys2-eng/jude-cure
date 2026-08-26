@@ -1,0 +1,235 @@
+<!-- SECTION BOOK MODÈLE / POLAROIDS VERTICAUX -->
+<section id="bookSection" class="lp-book-section">
+  <!-- EN-TÊTE BOOK & MENSURATIONS -->
+  <div class="lp-book-header">
+    <h2 class="lp-book-title">JUDE CURE</h2>
+
+    <div class="lp-book-specs">
+      <span>HAUTEUR : 1M80</span>
+      <span>&bull;</span>
+      <span>POIDS : 75 KG</span>
+      <span>&bull;</span>
+      <span>YEUX : MARRON</span>
+      <span>&bull;</span>
+      <span>CHEVEUX : BRUNS</span>
+    </div>
+  </div>
+  <!-- GRILLE ASYMÉTRIQUE RESPONSIVE (CONSERVÉE EN 2 COLONNES SUR MOBILE) -->
+  <div class="lp-board-wrapper">
+    <!-- COLONNE GAUCHE (5 PHOTOS) -->
+    <div class="col-left lp-board-col">
+      <div class="align-small-left lp-board-item">
+        <img data-name="J1" src="images/J1.png" alt="Jude Cure - Polaroid 1" />
+      </div>
+      <div class="align-full lp-board-item">
+        <img
+          data-name="photopro"
+          src="images/photopro.JPG"
+          alt="Jude Cure - Polaroid 2"
+        />
+      </div>
+      <div class="align-small-right lp-board-item">
+        <img data-name="2" src="images/2.jpeg" alt="Jude Cure - Polaroid 3" />
+      </div>
+      <div class="align-medium-center lp-board-item">
+        <img data-name="J7" src="images/J7.jpeg" alt="Jude Cure - Polaroid 4" />
+      </div>
+      <div class="align-small-left lp-board-item">
+        <img data-name="J4" src="images/J4.jpeg" alt="Jude Cure - Polaroid 5" />
+      </div>
+    </div>
+    <!-- COLONNE DROITE (5 PHOTOS) -->
+    <div class="col-right lp-board-col">
+      <div class="align-full lp-board-item">
+        <img data-name="3" src="images/3.jpeg" alt="Jude Cure - Polaroid 6" />
+      </div>
+      <!-- PHOTO 4 : CADRAGE CALÉ TOUT EN HAUT -->
+      <div class="align-medium-center crop-top-max lp-board-item">
+        <img data-name="4" src="images/4.jpeg" alt="Jude Cure - Polaroid 7" />
+      </div>
+      <div class="align-full lp-board-item">
+        <img data-name="6" src="images/6.jpeg" alt="Jude Cure - Polaroid 8" />
+      </div>
+      <div class="align-small-right lp-board-item">
+        <img data-name="8" src="images/8.jpeg" alt="Jude Cure - Polaroid 9" />
+      </div>
+      <div class="align-medium-center lp-board-item">
+        <img
+          data-name="5-2"
+          src="images/5-2.jpeg"
+          alt="Jude Cure - Polaroid 10"
+        />
+      </div>
+    </div>
+  </div>
+</section>
+<style>
+  /* --- SECTION BOOK MODÈLE --- */
+  .lp-book-section {
+    width: 100%;
+    max-width: 1050px;
+    margin: 80px auto 120px auto;
+    padding: 0 24px;
+    box-sizing: border-box;
+    font-family: "Plus Jakarta Sans", sans-serif;
+  }
+  /* EN-TÊTE */
+  .lp-book-header {
+    text-align: center;
+    margin-bottom: 50px;
+  }
+  .lp-book-tag {
+    font-size: 0.68rem;
+    letter-spacing: 0.35em;
+    color: #8a8580;
+    text-transform: uppercase;
+    font-weight: 500;
+    display: block;
+    margin-bottom: 10px;
+  }
+  .lp-book-title {
+    font-family: "Cormorant Garamond", serif;
+    font-size: 3.5rem;
+    font-weight: 300;
+    letter-spacing: 0.12em;
+    color: #121212;
+    text-transform: uppercase;
+    margin: 0 0 16px 0;
+    line-height: 1;
+  }
+  .lp-book-specs {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 16px;
+    font-size: 0.65rem;
+    letter-spacing: 0.22em;
+    color: #666666;
+    text-transform: uppercase;
+    flex-wrap: wrap;
+  }
+  /* --- STRUCTURE BOARD VERTICAL --- */
+  .lp-board-wrapper {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 45px;
+    align-items: start;
+  }
+  .lp-board-col {
+    display: flex;
+    flex-direction: column;
+    gap: 45px;
+  }
+  .col-right {
+    padding-top: 70px;
+  }
+  /* CARTES IMAGES VERTICALES */
+  .lp-board-item {
+    position: relative;
+    aspect-ratio: 3 / 4;
+    background-color: #f4f3ef;
+    overflow: hidden;
+    border-radius: 2px;
+    transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1),
+      box-shadow 0.5s ease;
+    cursor: pointer;
+  }
+  .lp-board-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center center;
+    display: block;
+    filter: grayscale(100%);
+    transition: filter 0.5s ease, transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  /* POSITIONNEMENT MAXIMUM VERS LE HAUT POUR LA PHOTO 4 */
+  .crop-top-max img {
+    object-position: center top !important; /* Calé tout en haut à 100% */
+  }
+  /* SURVOL : COULEUR & EFFET ÉLÉGANT */
+  .lp-board-item:hover,
+  .lp-board-item:active {
+    transform: translateY(-4px);
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.12);
+    z-index: 10;
+  }
+  .lp-board-item:hover img,
+  .lp-board-item:active img {
+    filter: grayscale(0%);
+    transform: scale(1.03);
+  }
+  /* VARIATIONS DE LARGEURS POUR L'ASPECT DÉSTRUCTURÉ */
+  .align-full {
+    width: 100%;
+  }
+  .align-medium-center {
+    width: 88%;
+    margin: 0 auto;
+  }
+  .align-small-left {
+    width: 72%;
+    margin-right: auto;
+  }
+  .align-small-right {
+    width: 72%;
+    margin-left: auto;
+  }
+  /* RESPONSIVE MOBILE */
+  @media (max-width: 768px) {
+    .lp-book-section {
+      padding: 0 16px;
+      margin: 50px auto 80px auto;
+    }
+    .lp-book-title {
+      font-size: 2.4rem;
+    }
+    .lp-book-specs {
+      font-size: 0.58rem;
+      gap: 10px;
+    }
+    .lp-board-wrapper {
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+    .lp-board-col {
+      gap: 20px;
+    }
+    .col-right {
+      padding-top: 35px;
+    }
+    .align-medium-center {
+      width: 92%;
+    }
+    .align-small-left,
+    .align-small-right {
+      width: 82%;
+    }
+  }
+</style>
+<script>
+  // Système dynamique pour charger les fichiers images
+  document
+    .querySelectorAll(".lp-board-item img[data-name]")
+    .forEach(function (img) {
+      var name = img.getAttribute("data-name");
+      var paths = [
+        "images/" + name + ".jpeg",
+        "images/" + name + ".JPG",
+        "images/" + name + ".jpg",
+        "images/" + name + ".png",
+        name + ".jpeg",
+        name + ".JPG",
+        name + ".jpg",
+        name + ".png"
+      ];
+
+      var currentTry = 0;
+      img.onerror = function () {
+        currentTry++;
+        if (currentTry < paths.length) {
+          img.src = paths[currentTry];
+        }
+      };
+    });
+</script>
